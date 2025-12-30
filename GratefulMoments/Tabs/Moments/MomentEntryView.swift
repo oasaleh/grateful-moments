@@ -14,10 +14,10 @@ struct MomentEntryView: View {
     @State private var note = ""
     @State private var imageData: Data?
     @State private var newImage: PhotosPickerItem?
+    @State private var isShowingCancelConfirmation = false
 
     @Environment(\.dismiss) private var dismiss
     @Environment(DataContainer.self) private var dataContainer
-    @State private var isShowingCancelConfirmation = false
 
     var body: some View {
         NavigationStack {
@@ -29,10 +29,9 @@ struct MomentEntryView: View {
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
                     Button("Cancel", systemImage: "xmark") {
-                        if title.isEmpty && note.isEmpty && newImage == nil {
+                        if title.isEmpty, note.isEmpty, imageData == nil {
                             dismiss()
-                        }
-                        else {
+                        } else {
                             isShowingCancelConfirmation = true
                         }
                     }
@@ -56,12 +55,13 @@ struct MomentEntryView: View {
                         do {
                             try dataContainer.context.save()
                             dismiss()
+                        } catch {
+                            // Don't dismiss
                         }
-                        catch {}
                     }
+                    .disabled(title.isEmpty)
                 }
             }
-            .disabled(title.isEmpty)
         }
     }
 
@@ -72,9 +72,7 @@ struct MomentEntryView: View {
                     Image(uiImage: uiImage)
                         .resizable()
                         .scaledToFit()
-                }
-
-                else {
+                } else {
                     Image(systemName: "photo.badge.plus.fill")
                         .font(.largeTitle)
                         .frame(height: 250)
@@ -83,7 +81,9 @@ struct MomentEntryView: View {
                 }
             }
             .clipShape(RoundedRectangle(cornerRadius: 16))
-        }.onChange(of: newImage) { guard let newImage else { return } // if it's nil, do nothing
+        }
+        .onChange(of: newImage) {
+            guard let newImage else { return }
             Task {
                 imageData = try await newImage.loadTransferable(type: Data.self)
             }
