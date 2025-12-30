@@ -6,8 +6,13 @@
 	objectVersion = 77;
 	objects = {
 
+/* Begin PBXBuildFile section */
+		07EA15C52F038F4A00E3E930 /* .gitignore in Resources */ = {isa = PBXBuildFile; fileRef = 07EA15C42F038F4A00E3E930 /* .gitignore */; };
+/* End PBXBuildFile section */
+
 /* Begin PBXFileReference section */
 		07A7FC3C2EFDCDAE003A56A8 /* GratefulMoments.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = GratefulMoments.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		07EA15C42F038F4A00E3E930 /* .gitignore */ = {isa = PBXFileReference; lastKnownFileType = text; path = .gitignore; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
@@ -32,6 +37,7 @@
 		07A7FC332EFDCDAE003A56A8 = {
 			isa = PBXGroup;
 			children = (
+				07EA15C42F038F4A00E3E930 /* .gitignore */,
 				07A7FC3E2EFDCDAE003A56A8 /* GratefulMoments */,
 				07A7FC3D2EFDCDAE003A56A8 /* Products */,
 			);
@@ -109,6 +115,7 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				07EA15C52F038F4A00E3E930 /* .gitignore in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
